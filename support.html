@@ -63,7 +63,10 @@
   <a href="support">Support</a>
   <small>© 2026 by PeerPlay Games Ltd.</small>
 </footer>
-<script>if (/Android/i.test(navigator.userAgent)) document.querySelector('.play').href = 'https://play.google.com/store/apps/details?id=com.peerplay.megamerge';</script>
+<script>
+// Top-bar button goes to the visitor's own store: App Store on Apple devices, Google Play everywhere else
+if (!/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)) document.querySelector('.play').href = 'https://play.google.com/store/apps/details?id=com.peerplay.megamerge';
+</script>
 <script>
 const f = document.querySelector('#support-form'), done = document.querySelector('#sent');
 f.addEventListener('submit', e => {
