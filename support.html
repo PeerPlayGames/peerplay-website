@@ -51,7 +51,7 @@
   <label for="message">Message</label>
   <textarea id="message" name="message" rows="6" required></textarea>
   <button class="cta" type="submit">Send by email</button>
-  <p id="sent" tabindex="-1" hidden>Your email app should have opened with the message ready to send. If it didn't, write to us at <a href="mailto:hr@peerplay.com">hr@peerplay.com</a>.</p>
+  <p id="sent" tabindex="-1" hidden>Your email app should have opened with the message ready to send. If it didn't, write to us at <a href="mailto:hq@peerplay.com">hq@peerplay.com</a>.</p>
 </form>
 </div>
 </main>
@@ -73,7 +73,7 @@ f.addEventListener('submit', e => {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(f));
   const body = `${v.message}\n\nFirst name: ${v['first-name'] || '-'}\nUser ID: ${v['user-id']}\nReply to: ${v.email}`;
-  location.href = `mailto:hr@peerplay.com?subject=${encodeURIComponent('Merge Cruise support, User ID ' + v['user-id'])}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:hq@peerplay.com?subject=${encodeURIComponent('Merge Cruise support, User ID ' + v['user-id'])}&body=${encodeURIComponent(body)}`;
   done.hidden = false; done.focus();
 });
 </script>
