@@ -46,7 +46,7 @@ h1,h2,h3,p{margin:0}
 
 /* Pinned scenes: tall section, sticky stage inside */
 .pin{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 
 /* 1. Sky */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 20px 150px;
@@ -126,9 +126,9 @@ h1,h2,h3,p{margin:0}
 .map{position:absolute;left:0;top:50%;width:100vw;aspect-ratio:2400/980;margin-top:calc(100vw*-.204);transform-origin:58.8% 33.5%}
 .map>img{width:100%;opacity:.5;filter:brightness(2.4) saturate(0)}
 .map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pinmark{position:absolute;width:0;height:0}
+.pinmark{position:absolute;left:0;top:0;width:0;height:0}
 .pinmark b{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;transform-origin:0 0;
-  transform:scale(var(--inv,1)) translate(-13px,-13px);font:400 1.3rem var(--display);white-space:nowrap;opacity:0;transition:opacity .25s}
+  transform:translate(-13px,-13px);font:400 1.3rem var(--display);white-space:nowrap;opacity:0;transition:opacity .25s}
 .pinmark b::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--flamingo);border:4px solid #fff;box-shadow:0 0 0 8px rgba(255,61,127,.3)}
 .pinmark.on b{opacity:1}
 .pinmark.on b::before{animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
@@ -257,10 +257,10 @@ footer small{opacity:.7;font-size:inherit}
       <svg viewBox="0 0 100 40.83" preserveAspectRatio="none" aria-hidden="true">
         <path id="route" d="M58.6 11.4 58.85 14.4 59.2 16.2" fill="none" stroke="#ffc21a" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>
       </svg>
-      <span class="pinmark" style="left:58.6%;top:27.9%"><b>Ukraine</b></span>
-      <span class="pinmark" style="left:58.85%;top:35.3%"><b>Turkey</b></span>
-      <span class="pinmark" style="left:59.2%;top:39.6%"><b>Israel</b></span>
     </div>
+    <span class="pinmark" data-x=".586" data-y=".279"><b>Ukraine</b></span>
+    <span class="pinmark" data-x=".5885" data-y=".353"><b>Turkey</b></span>
+    <span class="pinmark" data-x=".592" data-y=".396"><b>Israel</b></span>
     <div class="team-copy">
       <h2 class="title">Our team</h2>
       <p class="lede">At PeerPlay, we're a global family, uniting talent from Israel, Ukraine, and Turkey. We prioritize diversity and inclusivity, believing innovation transcends borders. Join our journey where every voice matters, and every idea can lead to impact.</p>
@@ -366,7 +366,7 @@ footer small{opacity:.7;font-size:inherit}
     const t = prog(el.team), mapH = vw * 980 / 2400, small = vw < 820, zMax = Math.min((vh * (small ? .28 : .4)) / (mapH * .117), 18);
     const z = 1 + easeOut(span(t, .05, .62)) * (zMax - 1), shift = small ? span(t, .05, .62) * vh * .27 : 0;
     el.map.style.transform = `translate3d(0,${shift}px,0) scale(${z})`;
-    el.map.style.setProperty('--inv', 1 / z); el.route.setAttribute('stroke-width', 500 / (z * vw));
+    el.route.setAttribute('stroke-width', 500 / (z * vw)); placePins();
     el.route.style.strokeDashoffset = 1 - span(t, .62, .9);
     el.pins.forEach((p, i) => p.classList.toggle('on', t > .6 + i * .13));
 
@@ -380,13 +380,19 @@ footer small{opacity:.7;font-size:inherit}
       if (r.bottom > -200 && r.top < vh + 200) p.style.transform = `translate3d(0,${(r.top + r.height / 2 - vh / 2) * +p.dataset.par}px,0)`; });
   }
 
+  // Pins sit outside the zoomed map (text inside a scaled layer goes blurry on phones), so follow the map's on-screen box
+  function placePins() {
+    const m = el.map.getBoundingClientRect(), s = el.map.parentElement.getBoundingClientRect();
+    el.pins.forEach(p => p.style.transform = `translate(${m.left - s.left + m.width * p.dataset.x}px,${m.top - s.top + m.height * p.dataset.y}px)`);
+  }
+
   // Reduced motion: put every scene in its end state once
   function finished() {
     el.f1.style.opacity = el.f2.style.opacity = 0; el.prize.style.opacity = 1; el.cap1.style.display = 'none'; el.cap2.style.position = 'static';
     el.route.style.strokeDashoffset = 0; el.pins.forEach(p => p.classList.add('on'));
     el.ship.style.transform = 'translate(-50%,-50%)';
     const z = Math.min((innerHeight * .34) / (innerWidth * 980 / 2400 * .117), 18);
-    el.map.style.transform = `scale(${z})`; el.map.style.setProperty('--inv', 1 / z); el.route.setAttribute('stroke-width', 500 / (z * innerWidth));
+    el.map.style.transform = `scale(${z})`; el.route.setAttribute('stroke-width', 500 / (z * innerWidth)); placePins();
   }
 
   let queued = false;
