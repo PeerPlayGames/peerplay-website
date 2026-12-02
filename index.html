@@ -110,29 +110,39 @@ h1,h2,h3,p{margin:0}
 .cast-copy h2{font-size:clamp(2rem,4.4vw,3.9rem)}
 .cast figure{margin:0;position:relative;will-change:transform}
 .cast figure img{width:100%;filter:drop-shadow(0 20px 22px rgba(60,10,90,.35))}
-.bubble{position:absolute;top:-14px;left:50%;transform:translate(-50%,-100%);background:#fff3e2;color:var(--ink);font-weight:800;
+/* The clips have empty room around the characters (so a raised arm fits), so they are oversized to land where the picture was */
+.cast figure video{display:block;width:118.42%;max-width:none;margin:-33.8% -9.21% -5.26%;filter:drop-shadow(0 20px 22px rgba(60,10,90,.35))}
+.cast figure:last-child video{width:157.9%;margin:-33.8% -28.95% -5.26%;translate:-6% 0}
+.cast figure video:not(.on){position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+.cast figure img[hidden]{display:none}
+.bubble{position:absolute;z-index:1;top:9%;right:70%;transform:translateY(-50%);background:#fff3e2;color:var(--ink);font-weight:800;
   padding:12px 18px;border-radius:22px;border:3px solid #7a3b14;white-space:nowrap;font-size:1rem}
-.bubble::after{content:"";position:absolute;left:50%;bottom:-11px;width:16px;height:16px;margin-left:-8px;background:#fff3e2;
-  border:solid #7a3b14;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.bubble::after{content:"";position:absolute;right:-11px;top:50%;width:16px;height:16px;margin-top:-8px;background:#fff3e2;
+  border:solid #7a3b14;border-width:3px 3px 0 0;transform:rotate(45deg)}
+@media (max-width:1150px){.bubble{white-space:normal;width:min-content;text-align:center;line-height:1.15;font-size:.72rem;padding:5px 8px}}
 @media (max-width:820px){
   .cast-grid{grid-template-columns:1fr 1fr}
   .cast-copy{grid-column:1/-1;grid-row:1;padding-bottom:96px}
-  .bubble{font-size:.9rem;padding:9px 14px}
+  .bubble{right:68%}
+  .bubble::after{width:10px;height:10px;right:-7px;margin-top:-5px}
 }
 
 /* 5. Team */
 .team{height:300vh;background:var(--deep)}
 .team .stage{background:radial-gradient(90% 70% at 62% 45%,#17358c 0%,var(--deep) 70%)}
-.map{position:absolute;left:0;top:50%;width:100vw;aspect-ratio:2400/980;margin-top:calc(100vw*-.204);transform-origin:58.8% 33.5%}
+.map{position:absolute;left:0;top:50%;width:100vw;aspect-ratio:2400/980;margin-top:calc(100vw*-.204);transform-origin:0 0}
 .map>img{width:100%;opacity:.5;filter:brightness(2.4) saturate(0)}
 .map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pinmark{position:absolute;left:0;top:0;width:0;height:0}
 .pinmark b{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;transform-origin:0 0;
   transform:translate(-13px,-13px);font:400 1.3rem var(--display);white-space:nowrap;opacity:0;transition:opacity .25s}
 .pinmark b::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--flamingo);border:4px solid #fff;box-shadow:0 0 0 8px rgba(255,61,127,.3)}
+.pinmark.up b{flex-direction:column-reverse;gap:4px;transform:translate(-50%,calc(13px - 100%))}
+.pinmark.left b{flex-direction:row-reverse;transform:translate(calc(13px - 100%),-13px)}
 .pinmark.on b{opacity:1}
-.pinmark.on b::before{animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
+.pinmark.on b::before{animation:drop .5s cubic-bezier(.3,1.6,.5,1),ping 2.2s .5s ease-out infinite}
 @keyframes drop{from{transform:translateY(-40px) scale(.3)}}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(255,61,127,.55)}to{box-shadow:0 0 0 16px rgba(255,61,127,0)}}
 .team-copy{position:absolute;z-index:2;left:clamp(20px,6vw,90px);top:clamp(96px,16vh,170px);max-width:min(27em,88vw);display:grid;gap:18px}
 .team-copy h2{font-size:clamp(2.4rem,6vw,5rem)}
 @media (max-width:820px){.team-copy{gap:10px}.team-copy .lede{font-size:.95rem;line-height:1.45}.pinmark b{font-size:1.1rem}}
@@ -162,11 +172,31 @@ footer a{text-decoration:none;font-weight:600}
 footer a:hover{text-decoration:underline}
 footer small{opacity:.7;font-size:inherit}
 
+/* Idle motion: everything keeps moving a little while the page is still. The scroll script owns `transform`, so these use translate/rotate/scale */
+.cloud{animation:drift 11s ease-in-out infinite alternate}
+.cloud:nth-of-type(even){animation-duration:15s;animation-direction:alternate-reverse}
+.ship{animation:rock 6s ease-in-out infinite}
+.float,.prize{animation:bobble 3.2s ease-in-out infinite}
+#f2{animation-delay:-1.6s}
+.cast figure img{transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}
+.cast figure:last-child img{animation-duration:2.9s;animation-delay:-1s}
+.bubble{animation:talk 2.4s ease-in-out infinite}
+.value img{animation:hover 4s ease-in-out infinite}
+.stores a{animation:nudge 5s ease-in-out infinite}
+.stores a+a{animation-delay:-.25s}
+@keyframes drift{from{translate:-14px 0}to{translate:14px 6px}}
+@keyframes rock{50%{rotate:.9deg;translate:0 7px}}
+@keyframes bobble{50%{translate:0 -10px;rotate:3deg}}
+@keyframes breathe{0%,100%{rotate:-1.1deg;scale:1 1}50%{rotate:1.1deg;scale:1 1.02}}
+@keyframes talk{0%,100%{rotate:-3deg;scale:1}50%{rotate:3deg;scale:1.07}}
+@keyframes hover{50%{translate:0 -16px;rotate:4deg}}
+@keyframes nudge{0%,84%,100%{translate:0 0}90%{translate:0 -7px}95%{translate:0 2px}}
+
 /* Reduced motion: no pinning, everything shown in its finished state */
 .still{scroll-behavior:auto}
 .still .pin{height:auto}
 .still .stage{position:relative;height:auto;min-height:100vh}
-.still .hero-logo,.still .swell{animation:none}
+.still *,.still *::before{animation:none!important}
 .still .story span{opacity:1}
 .still .track{flex-direction:column;width:auto}
 .still .value{min-height:80vh}
@@ -255,15 +285,17 @@ footer small{opacity:.7;font-size:inherit}
     <div class="map" id="map">
       <img src="img/map.webp" alt="" width="2400" height="980" loading="lazy">
       <svg viewBox="0 0 100 40.83" preserveAspectRatio="none" aria-hidden="true">
-        <path id="route" d="M58.6 11.4 58.85 14.4 59.2 16.2" fill="none" stroke="#ffc21a" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>
+        <path id="route" d="M54.8 10.33 58.6 11.4 61.67 14 58.85 14.4 59.2 16.2" fill="none" stroke="#ffc21a" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" pathLength="1"/>
       </svg>
     </div>
+    <span class="pinmark up" data-x=".548" data-y=".253"><b>Poland</b></span>
     <span class="pinmark" data-x=".586" data-y=".279"><b>Ukraine</b></span>
-    <span class="pinmark" data-x=".5885" data-y=".353"><b>Turkey</b></span>
+    <span class="pinmark" data-x=".6167" data-y=".343"><b>Armenia</b></span>
+    <span class="pinmark left" data-x=".5885" data-y=".353"><b>Turkey</b></span>
     <span class="pinmark" data-x=".592" data-y=".396"><b>Israel</b></span>
     <div class="team-copy">
       <h2 class="title">Our team</h2>
-      <p class="lede">At PeerPlay, we're a global family, uniting talent from Israel, Ukraine, and Turkey. We prioritize diversity and inclusivity, believing innovation transcends borders. Join our journey where every voice matters, and every idea can lead to impact.</p>
+      <p class="lede">At PeerPlay, we're a global family, uniting talent from Israel, Ukraine, Poland, Armenia, and Turkey. We prioritize diversity and inclusivity, believing innovation transcends borders. Join our journey where every voice matters, and every idea can lead to impact.</p>
     </div>
   </div>
 </section>
@@ -322,7 +354,7 @@ footer small{opacity:.7;font-size:inherit}
 
   const el = { heroIn: $('.hero-in'), clouds: $$('.hero .cloud'), sail: $('.sail'), ship: $('.ship'), merge: $('.merge'),
     f1: $('#f1'), f2: $('#f2'), burst: $('#burst'), prize: $('#prize'), cap1: $('#cap1'), cap2: $('#cap2'), hint: $('#hint'),
-    team: $('.team'), map: $('#map'), route: $('#route'), pins: $$('.pinmark'), values: $('.values'), track: $('#track'),
+    team: $('.team'), copy: $('.team-copy'), map: $('#map'), route: $('#route'), pins: $$('.pinmark'), values: $('.values'), track: $('#track'),
     vimgs: $$('.value img'), par: $$('[data-par]'), bar: $('.bar') };
 
   // How far through a pinned section we are, 0..1
@@ -363,12 +395,10 @@ footer small{opacity:.7;font-size:inherit}
     el.hint.style.opacity = m > .02 && m < .5 ? 1 : 0;
 
     // Team: the world map zooms into where the crew lives, then the pins drop
-    const t = prog(el.team), mapH = vw * 980 / 2400, small = vw < 820, zMax = Math.min((vh * (small ? .28 : .4)) / (mapH * .117), 18);
-    const z = 1 + easeOut(span(t, .05, .62)) * (zMax - 1), shift = small ? span(t, .05, .62) * vh * .27 : 0;
-    el.map.style.transform = `translate3d(0,${shift}px,0) scale(${z})`;
-    el.route.setAttribute('stroke-width', 500 / (z * vw)); placePins();
+    const t = prog(el.team);
+    placeMap(easeOut(span(t, .05, .62)));
     el.route.style.strokeDashoffset = 1 - span(t, .62, .9);
-    el.pins.forEach((p, i) => p.classList.toggle('on', t > .6 + i * .13));
+    el.pins.forEach((p, i) => p.classList.toggle('on', t > .6 + i * .07));
 
     // Values: vertical scroll drives a sideways strip
     const v = prog(el.values), max = el.track.scrollWidth - vw;
@@ -378,6 +408,18 @@ footer small{opacity:.7;font-size:inherit}
     // Plain parallax for anything tagged data-par
     el.par.forEach(p => { const r = p.parentElement.getBoundingClientRect();
       if (r.bottom > -200 && r.top < vh + 200) p.style.transform = `translate3d(0,${(r.top + r.height / 2 - vh / 2) * +p.dataset.par}px,0)`; });
+  }
+
+  // Zoom the map (e: 0 = whole world, 1 = zoomed) until the pins fill the free space beside the copy, or below it on phones.
+  // .548-.617 across and .253-.396 down is the box the five pins cover on the map image.
+  function placeMap(e) {
+    const vw = innerWidth, H = el.map.parentElement.clientHeight, mapH = vw * 980 / 2400, c = el.copy, small = vw < 820;
+    const x0 = small ? 46 : c.offsetLeft + c.offsetWidth + 40, x1 = vw - 130;
+    const y0 = small ? c.offsetTop + c.offsetHeight + 50 : H * .24, y1 = small ? H - 40 : H * .82;
+    const zMax = Math.max(1, Math.min((x1 - x0) / (vw * .069), (y1 - y0) / (mapH * .143), 18)), z = 1 + e * (zMax - 1);
+    const tx = e * ((x0 + x1) / 2 - zMax * vw * .5825), ty = e * ((y0 + y1) / 2 - (H / 2 - vw * .204) - zMax * mapH * .3245);
+    el.map.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${z})`;
+    el.route.setAttribute('stroke-width', 500 / (z * vw)); placePins();
   }
 
   // Pins sit outside the zoomed map (text inside a scaled layer goes blurry on phones), so follow the map's on-screen box
@@ -391,8 +433,7 @@ footer small{opacity:.7;font-size:inherit}
     el.f1.style.opacity = el.f2.style.opacity = 0; el.prize.style.opacity = 1; el.cap1.style.display = 'none'; el.cap2.style.position = 'static';
     el.route.style.strokeDashoffset = 0; el.pins.forEach(p => p.classList.add('on'));
     el.ship.style.transform = 'translate(-50%,-50%)';
-    const z = Math.min((innerHeight * .34) / (innerWidth * 980 / 2400 * .117), 18);
-    el.map.style.transform = `scale(${z})`; el.route.setAttribute('stroke-width', 500 / (z * innerWidth)); placePins();
+    placeMap(1);
   }
 
   let queued = false;
@@ -406,6 +447,21 @@ footer small{opacity:.7;font-size:inherit}
   const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   if (android || ios) root.classList.add(android ? 'android' : 'ios');
   if (android || !(ios || /Macintosh/i.test(ua))) $('.play').href = 'https://play.google.com/store/apps/details?id=com.peerplay.megamerge';
+  // Cast: swap the still pictures for looping clips once a clip is actually playing. The stills stay for reduced motion,
+  // blocked autoplay or a failed download. Safari needs the HEVC file for a see-through background; the rest get WebM.
+  if (!still && 'IntersectionObserver' in window) {
+    const ext = ios || /^((?!chrome|android).)*safari/i.test(ua) ? 'mov' : 'webm';
+    new IntersectionObserver((seen, io) => {
+      if (!seen.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      $$('.cast figure img').forEach(im => {
+        const v = document.createElement('video');
+        v.muted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', im.alt);
+        v.addEventListener('playing', () => { v.classList.add('on'); im.hidden = true; }, { once: true });
+        v.src = im.src.replace('.webp', '.' + ext); im.after(v);
+      });
+    }, { rootMargin: '100%' }).observe($('.cast'));
+  }
   const jump = /^#y=(\d+)/.exec(location.hash);          // #y=1234 opens the page at that scroll position (used for review screenshots)
   if (jump) { root.style.scrollBehavior = 'auto'; scrollTo(0, +jump[1]); }
   frame();
